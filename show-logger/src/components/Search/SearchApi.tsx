@@ -45,6 +45,13 @@ export const SearchApi = (props: SearchApiProps) => {
     }
   }, []);
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      handleSearchClick();
+    }
+  };
+
   return (
     <>
       <Grid container spacing={3} alignItems="center">
@@ -71,6 +78,7 @@ export const SearchApi = (props: SearchApiProps) => {
                   onChange={(e: any) => {
                     setName(e.target.value);
                   }}
+                  onKeyDown={handleKeyDown}
                 />
               </Grid>
               <Grid xs={12}>

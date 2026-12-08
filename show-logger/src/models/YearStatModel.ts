@@ -6,6 +6,7 @@ export interface YearStatModel {
   year: number;
   tvCnt: number;
   tvNotTrackedCnt: number;
+  tvSeasonCnt: number;
   tvRuntime?: number;
   tvRuntimeZ: string;
   tvStats: string;
@@ -22,6 +23,10 @@ export interface YearStatModel {
   aListMembership: number;
   aListTickets: number;
   amcPurchases: number;
+  amcPopcornPass: number;
+  amcPopcornPassDiscountTotal: number;
+  amcPopcornTotal: number;
+  amcPopcornPassSavings: number;
 
   data: YearStatDataModel[];
 }
