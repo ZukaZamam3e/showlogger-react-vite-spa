@@ -24,6 +24,7 @@ export const NavigationBar = () => {
     { title: 'Shows', href: '/shows' },
     { title: 'Watched', href: '/watched' },
     { title: 'Books', href: '/books' },
+    { title: 'Vinyl', href: '/vinyl-records' },
     { title: 'Friends', href: '/friends' },
     { title: 'Help', href: '/help' },
   ];
