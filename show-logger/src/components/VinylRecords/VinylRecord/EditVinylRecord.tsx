@@ -91,6 +91,16 @@ export const EditVinylRecord = (props: EditVinylRecordProps) => {
             />
           </Grid>
           <Grid xs={12}>
+            <SLTextField
+              fullWidth
+              name="albumTitle"
+              label="Album Title"
+              type="text"
+              value={vinylRecord.albumTitle}
+              onChange={handleChange}
+            />
+          </Grid>
+          <Grid xs={12}>
             <SLDatePicker
               label="Release Date"
               date={vinylRecord.releaseDate}
@@ -112,16 +122,6 @@ export const EditVinylRecord = (props: EditVinylRecordProps) => {
               type="number"
               inputProps={{ inputMode: 'numeric', pattern: '[0-9]*' }}
               value={vinylRecord.costAmt}
-              onChange={handleChange}
-            />
-          </Grid>
-          <Grid xs={12}>
-            <SLTextField
-              fullWidth
-              name="albumTitle"
-              label="Album Title"
-              type="text"
-              value={vinylRecord.albumTitle}
               onChange={handleChange}
             />
           </Grid>

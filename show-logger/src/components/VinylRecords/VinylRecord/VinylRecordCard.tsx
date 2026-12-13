@@ -50,12 +50,22 @@ export const VinylRecordCard = (props: VinylRecordCardProps) => {
               {props.vinylRecord.albumTitle}
             </Typography>
             <Typography variant="body2" color="text.primary">
-              {props.vinylRecord.releaseDate &&
-                new Date(props.vinylRecord.releaseDate).toLocaleDateString()}
+              {props.vinylRecord.releaseDate && (
+                <>
+                  Release Date:{' '}
+                  {new Date(props.vinylRecord.releaseDate).toLocaleDateString()}
+                </>
+              )}
             </Typography>
             <Typography variant="body2" color="text.primary">
-              {props.vinylRecord.purchaseDate &&
-                new Date(props.vinylRecord.purchaseDate).toLocaleDateString()}
+              {props.vinylRecord.purchaseDate && (
+                <>
+                  Purchase Date:{' '}
+                  {new Date(
+                    props.vinylRecord.purchaseDate,
+                  ).toLocaleDateString()}
+                </>
+              )}
             </Typography>
             <Typography variant="body2" color="text.r">
               {props.vinylRecord.costAmt &&
