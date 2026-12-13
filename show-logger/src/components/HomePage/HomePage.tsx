@@ -50,6 +50,15 @@ export const HomePage = () => {
     await saveUserPref(updatedUserPref);
   };
 
+  const handleNavigateToVinylRecordsClick = () => {
+    navigate('/vinyl-records');
+  };
+
+  const handleVinylRecordsSetAsDefault = async () => {
+    const updatedUserPref = { ...userPref, ['defaultArea']: 'vinyl-records' };
+    await saveUserPref(updatedUserPref);
+  };
+
   const handleNavigateToInfoClick = () => {
     if (userPref && userPref.hasAdminRole) {
       navigate('/info');
@@ -123,11 +132,21 @@ export const HomePage = () => {
           currentDefaultAreaIndc={defaultArea === 'books'}
         />
         <HomePageCard
+          title="Vinyl Records"
+          description="Manage your vinyl records collection."
+          navigateText="See Vinyl Records"
+          onNavigateClick={handleNavigateToVinylRecordsClick}
+          onSetDefaultAreaClick={handleVinylRecordsSetAsDefault}
+          onUndoDefaultAreaClick={handleUndoDefaultClick}
+          currentDefaultAreaIndc={defaultArea === 'vinyl-records'}
+        />
+        <HomePageCard
           title="Friends"
           description="Manage your friends."
           navigateText="See Friends"
           onNavigateClick={handleNavigateToFriendsClick}
         />
+
         {/* <HomePageCard
           title="Help"
           description="Learn how to use the different trackers."
