@@ -5,6 +5,7 @@ import {
   Fab,
   FormControl,
   InputAdornment,
+  InputBaseComponentProps,
   InputLabel,
   Paper,
   ToggleButton,
@@ -66,6 +67,7 @@ export const EditAmcTransaction = (props: EditAmcTransactionProps) => {
   };
 
   const handleAddTransactionItem = (item: TransactionItemModel) => {
+    console.log('Adding transaction item: ' + item.item);
     const updatedTransaction = {
       ...transaction,
       ['transactionTypeId']: item.transactionTypeId,
@@ -75,6 +77,11 @@ export const EditAmcTransaction = (props: EditAmcTransactionProps) => {
     };
 
     setTransaction(updatedTransaction);
+  };
+
+  const currencyInputProps: InputBaseComponentProps = {
+    inputMode: 'decimal',
+    style: { textAlign: 'right' },
   };
 
   return (
@@ -150,6 +157,22 @@ export const EditAmcTransaction = (props: EditAmcTransactionProps) => {
                   </ToggleButton>
                 ))}
               </ToggleButtonGroup>
+              <ToggleButtonGroup
+                color="primary"
+                exclusive
+                value={transaction.transactionTypeId}
+                onChange={handleTransactionTypeIdChange}
+                fullWidth
+              >
+                {props.transactionTypeIds.slice(4, 6).map(transactionTypeId => (
+                  <ToggleButton
+                    value={transactionTypeId.codeValueId}
+                    key={transactionTypeId.codeValueId}
+                  >
+                    {transactionTypeId.decodeTxt}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonGroup>
             </Grid>
             <Grid xs={12}>
               <SLTextField
@@ -179,7 +202,7 @@ export const EditAmcTransaction = (props: EditAmcTransactionProps) => {
                 </InputLabel>
                 <SLInput
                   size={'small'}
-                  inputProps={{ style: { textAlign: 'right' } }}
+                  inputProps={currencyInputProps}
                   startAdornment={
                     <InputAdornment position="start">$</InputAdornment>
                   }

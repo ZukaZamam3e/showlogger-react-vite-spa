@@ -1,5 +1,6 @@
 import { useSelector } from 'react-redux';
 import { ReactNode } from 'react';
+import { VinylRecords } from './VinylRecords/VinyalRecords';
 import { Shows } from './Shows/Shows';
 import { HomePage } from './HomePage/HomePage';
 import { Books } from './Books/Books';
@@ -22,6 +23,8 @@ export const LandingPage = () => {
     body = <Books />;
   } else if (defaultArea === 'watched') {
     body = <Watched />;
+  } else if (defaultArea === 'vinyl-records') {
+    body = <VinylRecords />;
   } else {
     body = <HomePage />;
   }

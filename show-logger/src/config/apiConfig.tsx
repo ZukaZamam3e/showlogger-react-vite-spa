@@ -22,5 +22,7 @@ export const protectedResources = {
     whatsNextEndpoint:
       import.meta.env.VITE_APP_API_URL + '/show-logger/whatsnext',
     watchedEndpoint: import.meta.env.VITE_APP_API_URL + '/show-logger/watched',
+    vinylRecordEndpoint:
+      import.meta.env.VITE_APP_API_URL + '/show-logger/vinylrecord',
   },
 };

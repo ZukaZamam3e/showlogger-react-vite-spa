@@ -6,6 +6,7 @@ import {
   CardHeader,
   CardMedia,
   Stack,
+  Tooltip,
   Typography,
 } from '@mui/material';
 import Slider from 'react-slick';
@@ -23,6 +24,15 @@ export const YearStatCard = (props: YearStatCardProps) => {
   const missingTvCnt =
     props.yearStat.tvNotTrackedCnt > 0 ? (
       <> ({props.yearStat.tvNotTrackedCnt})</>
+    ) : (
+      <></>
+    );
+
+  const seasonsWatched =
+    props.yearStat.tvSeasonCnt > 0 ? (
+      <Typography variant="body2" color="text.primary">
+        Seasons: {props.yearStat.tvSeasonCnt}
+      </Typography>
     ) : (
       <></>
     );
@@ -74,13 +84,42 @@ export const YearStatCard = (props: YearStatCardProps) => {
     props.yearStat.amcPurchases > 0 ? (
       <>
         <Typography variant="body2" color="text.primary">
-          A-List Membership: {formatter.format(props.yearStat.aListMembership)}
+          <>
+            <Tooltip title="A List Tickets" arrow>
+              <span>{formatter.format(props.yearStat.aListTickets)}</span>
+            </Tooltip>
+            {' | '}
+          </>
+          <>
+            <Tooltip title="A List Membership" arrow>
+              <span>{formatter.format(props.yearStat.aListMembership)}</span>
+            </Tooltip>
+            {' | '}
+          </>
+          <>
+            <Tooltip title="A List Savings" arrow>
+              <span>
+                {formatter.format(
+                  props.yearStat.aListTickets - props.yearStat.aListMembership,
+                )}
+              </span>
+            </Tooltip>
+          </>
         </Typography>
         <Typography variant="body2" color="text.primary">
-          A-List Tickets: {formatter.format(props.yearStat.aListTickets)}
-        </Typography>
-        <Typography variant="body2" color="text.primary">
-          AMC Purchases: {formatter.format(props.yearStat.amcPurchases)}
+          <Tooltip title="AMC Purchases" arrow>
+            <span>{formatter.format(props.yearStat.amcPurchases)}</span>
+          </Tooltip>
+          {props.yearStat.amcPopcornPass > 0 && (
+            <>
+              {` | `}
+              <Tooltip title="AMC Popcorn Pass Savings" arrow>
+                <span>
+                  {formatter.format(props.yearStat.amcPopcornPassSavings)}
+                </span>
+              </Tooltip>
+            </>
+          )}
         </Typography>
       </>
     ) : (
@@ -178,6 +217,7 @@ export const YearStatCard = (props: YearStatCardProps) => {
         <Typography variant="body2" color="text.primary">
           TV: {props.yearStat.tvCnt}
           {missingTvCnt}
+          {seasonsWatched}
         </Typography>
         {tvTime}
         <Typography variant="body2" color="text.primary">
