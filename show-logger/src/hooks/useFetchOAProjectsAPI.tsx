@@ -60,6 +60,30 @@ export const useFetch = () => {
     return response;
   };
 
+  const postDataReturnPNG = async (endpoint: string, data: any) => {
+    dispatch(startLoading());
+
+    let accessToken = await checkAuth();
+    if (accessToken === '') {
+      dispatch(stopLoading());
+      throw new Error('Missing Access Token.');
+    }
+
+    try {
+      const response = await fetch(endpoint, createPostOptions(accessToken, data));
+      dispatch(stopLoading());
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch PNG');
+      }
+
+      return response.blob();
+    } catch (error) {
+      dispatch(stopLoading());
+      throw error;
+    }
+  };
+
   const checkAuth = async () => {
     let accessToken: string = '';
 
@@ -141,6 +165,7 @@ export const useFetch = () => {
   return {
     getData,
     postData,
+    postDataReturnPNG,
   };
 };
 

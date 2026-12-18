@@ -7,7 +7,7 @@ import { YearStatDataModel } from '../models/YearStatDataModel';
 import { YearStatModel } from '../models/YearStatModel';
 
 export const statApi = () => {
-  const { getData } = useFetch();
+  const { getData, postData, postDataReturnPNG } = useFetch();
 
   const getTvStats = async (page: number, take: number, search: string) => {
     let data: TvStatModel[] = [];
@@ -93,5 +93,20 @@ export const statApi = () => {
     };
   };
 
-  return { getTvStats, getMovieStats, getYearStats, getBookYearStats };
+  const exportYearStatAsPng = async (
+    title: string,
+    yearStat: YearStatModel,
+    yearStatData: YearStatDataModel[],
+  ) => {
+    return postDataReturnPNG(
+      `${protectedResources.oaprojectsApi.statEndpoint}/ExportYearStatAsPng`,
+      {
+        title,
+        yearStat,
+        yearStatData,
+      },
+    );
+  };
+
+  return { getTvStats, getMovieStats, getYearStats, getBookYearStats, exportYearStatAsPng };
 };

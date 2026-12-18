@@ -56,10 +56,11 @@ export const YearStatsTab = () => {
         <h1>
           {year} - {name}
         </h1>
-        <YearStatSummaryCard
+        {/* <YearStatSummaryCard
+          yearStat={yearStats.find(ys => ys.name === name && ys.year === year)!}
           yearStatData={yearStatData}
           title={`${year} - ${name}`}
-        />
+        /> */}
         <hr />
         {tvData.length > 0 && (
           <>
@@ -138,6 +139,7 @@ export const YearStatsTab = () => {
           <YearStatCard
             key={`${yearStat.userId}-${yearStat.year}`}
             yearStat={yearStat}
+            yearStatData={yearStat.data}
             onSelect={handleSelect}
           />
         ))}

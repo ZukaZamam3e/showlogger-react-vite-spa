@@ -8,19 +8,79 @@ import {
   Stack,
   Tooltip,
   Typography,
+  CircularProgress,
 } from '@mui/material';
 import Slider from 'react-slick';
 import { formatter } from '../../../models/ShowModel';
 import nia_landscape from './../../../assets/nia_landscape.png';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import { useState } from 'react';
+import { statApi } from '../../../api/statApi';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
 interface YearStatCardProps {
   yearStat: YearStatModel;
+  yearStatData?: any[];
   onSelect: (yearStat: YearStatModel) => void;
 }
 
 export const YearStatCard = (props: YearStatCardProps) => {
+  const [isExporting, setIsExporting] = useState(false);
+  const [copyMessage, setCopyMessage] = useState('Copy as PNG');
+  const { exportYearStatAsPng } = statApi();
+
+  const handleCopyAsPng = async () => {
+    if (!props.yearStatData) return;
+
+    setIsExporting(true);
+    setCopyMessage('Exporting...');
+
+    try {
+      const pngBlob = await exportYearStatAsPng(
+        `${props.yearStat.year} - ${props.yearStat.name}`,
+        props.yearStat,
+        Array.from(props.yearStatData),
+      );
+
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'image/png': pngBlob,
+        }),
+      ]);
+
+      setCopyMessage('Copied!');
+      setTimeout(() => setCopyMessage('Copy as PNG'), 2000);
+      setIsExporting(false);
+    } catch (error) {
+      console.error('Error exporting as PNG:', error);
+
+      try {
+        const pngBlob = await exportYearStatAsPng(
+          `${props.yearStat.year} - ${props.yearStat.name}`,
+          props.yearStat,
+          Array.from(props.yearStatData),
+        );
+
+        const url = URL.createObjectURL(pngBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `year-stats-${props.yearStat.year}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        setCopyMessage('Downloaded!');
+        setTimeout(() => setCopyMessage('Copy as PNG'), 2000);
+      } catch (downloadError) {
+        console.error('Error downloading image:', downloadError);
+        setCopyMessage('Copy failed');
+        setTimeout(() => setCopyMessage('Copy as PNG'), 2000);
+      }
+      setIsExporting(false);
+    }
+  };
   const missingTvCnt =
     props.yearStat.tvNotTrackedCnt > 0 ? (
       <> ({props.yearStat.tvNotTrackedCnt})</>
@@ -233,7 +293,7 @@ export const YearStatCard = (props: YearStatCardProps) => {
         {totalSpent}
       </CardContent>
       <Stack direction="column" spacing={2} sx={{ p: 2 }}>
-        <Stack direction="row" spacing={1} sx={{ justifyContent: 'center' }}>
+        <Stack direction="column" spacing={1} sx={{ justifyContent: 'center' }}>
           <Button
             variant="outlined"
             onClick={() => {
@@ -242,6 +302,24 @@ export const YearStatCard = (props: YearStatCardProps) => {
           >
             See More
           </Button>
+          {props.yearStatData && (
+            <Tooltip title={copyMessage}>
+              <Button
+                variant="outlined"
+                onClick={handleCopyAsPng}
+                disabled={isExporting}
+                startIcon={
+                  isExporting ? (
+                    <CircularProgress size={20} />
+                  ) : (
+                    <ContentCopyIcon />
+                  )
+                }
+              >
+                {isExporting ? 'Exporting' : 'Copy PNG'}
+              </Button>
+            </Tooltip>
+          )}
         </Stack>
       </Stack>
     </Card>
